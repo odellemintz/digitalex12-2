@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תיאטרון תנועה - מעודכן</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+</head>
+<body>
+    <header class="site-header">
+    <h1 class="my-name">אודל מינץ</h1>
+    <div class="header-divider"></div>
+</header>
+<section class="theatre-intro">
+    <p>
+        בתיאטרון הקטן שמולכם אני מזמינה אתכם להציץ אל מאחורי הווילונות. 
+    </p>
+    <p> כאן נחשפים הרגעים והצעדים הראשונים, 
+         שעיצבו את מי שאני היום.</p>
+</section>
+    <div class="gallery-grid">
+        <div class="item">
+            <div class="media-container">
+                <video src="images/boat.mp4" loop></video>
+                <div class="curtain"></div>
+            </div>
+            <p>רגשות ללא מילים</p>
+        </div>
+
+        <div class="item">
+            <div class="media-container">
+                <video src="images/sketchdance.mp4" loop></video>
+                <div class="curtain"></div>
+            </div>
+            <p>אינטראקציה דרך תנועה</p>
+        </div>
+
+        <div class="item">
+            <div class="media-container">
+                <video src="images/kiss.mp4" loop></video>
+                <div class="curtain"></div>
+            </div>
+            <p>הגוף מספר סיפור</p>
+        </div>
+
+        <div class="item">
+            <div class="media-container">
+                <video src="images/stage.mp4" loop></video>
+                <div class="curtain"></div>
+            </div>
+            <p>זמן, תנועה, חלל</p>
+        </div>
+
+        <div class="item">
+            <div class="media-container">
+                <video src="images/garden.mp4" loop></video>
+                <div class="curtain"></div>
+            </div>
+            <p>חייתי דרך התנועה</p>
+        </div>
+
+        <div class="item">
+            <div class="media-container">
+                <video src="images/ballet.mp4" loop></video>
+                <div class="curtain"></div>
+            </div>
+            <p>חלק בלתי נפרד ממני</p>
+        </div>
+
+        <div class="item">
+            <div class="media-container">
+                <video src="images/bat7.mp4" loop></video>
+                <div class="curtain"></div>
+            </div>
+            <p>זה היה החלום</p>
+        </div>
+
+        <div class="item">
+            <div class="media-container">
+                <img src="images/img.JPG" alt="התנועה הפכה לקו">
+                <div class="curtain"></div>
+            </div>
+            <p>התנועה הפכה לקו</p>
+        </div>
+
+        <div class="item">
+            <div class="media-container">
+                <img src="images/IMG_6677.jpeg" alt="אותו עולם, מזרום אחר">
+                <div class="curtain"></div>
+            </div>
+            <p>אותו עולם, מדיום אחר</p>
+        </div>
+    </div>
+
+    <section class="intro-section">
+    <div class="text-container">
+       
+        <p>אני והריקוד ביחסים מורכבים.<br>הוא מקור לאושר בשבילי<br>ובו בזמן מקור לשנאה.<br>מקור לשמחה, אהבה ועם זאת אכזבה.<br>מקור להתחדשות ומקור להזנחה.</p>
+
+        <p>אבל מה שאני כן יודעת<br>זה שאני לא אפסיק להתגעגע.<br>לא אפסיק לחשוב עליו ואולי<br>אני והוא עוד נחזור.</p>
+
+       
+        <p>היום מצאתי אותו במקומות אחרים.<br>הקצב שעבר ברגליים זורם עכשיו אל הידיים.<br>הבמה הפכה לדף לבן,<br>והתנועה לקו.</p>
+
+        <p>אולי אני והוא לא באמת נפרדנו מעולם,<br>פשוט החלפתי את הבגד בלט<br>במכחול ועכבר.</p>
+    </div>
+</section>
+
+    <script>
+        function setup() {
+            let canvas = createCanvas(windowWidth, windowHeight);
+            // הקנבס חייב להיות שקוף בבסיסו כדי לראות את האתר מתחת
+            clear(); 
+        }
+
+        function draw() {
+            clear(); // מנקה את הקנבס בכל פריים כדי שלא יישארו עקבות
+
+            if (mouseIsPressed) {
+                let ctx = canvas.getContext('2d');
+                let innerRadius = 100; // קוטר 200
+                let outerRadius = 350; // קוטר 700
+
+                // יצירת הגרדיאנט
+                let gradient = ctx.createRadialGradient(mouseX, mouseY, innerRadius, mouseX, mouseY, outerRadius);
+                gradient.addColorStop(0, 'rgba(0, 0, 0, 0.01)'); // 1% אטימות
+                gradient.addColorStop(1, 'rgba(0, 0, 0, 1)');    // 100% שחור
+
+                ctx.fillStyle = gradient;
+                
+                // ציור המלבן על כל המסך
+                ctx.fillRect
+                <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    
+    <script src="sketch.js"></script>
+
+    <script>
+        document.querySelectorAll('.item').forEach(item => {
+            const video = item.querySelector('video');
+            if(video) {
+                item.addEventListener('mouseenter', () => {
+                    video.muted = false;
+                    video.play().catch(error => console.log("Blocked"));
+                });
+                item.addEventListener('mouseleave', () => {
+                    video.pause();
+                    video.currentTime = 0;
+                });
+            }
+        });
+    </script>
